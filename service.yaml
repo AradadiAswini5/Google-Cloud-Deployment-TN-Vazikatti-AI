@@ -1,0 +1,15 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: tn-vazikatti-ai
+spec:
+  template:
+    spec:
+      containers:
+        - image: gcr.io/tn-vazikatti-ai/tn-vazikatti-ai
+          env:
+            - name: GROQ_API_KEY
+              value: "API Key"
+          resources:
+            limits:
+              memory: "2Gi"
